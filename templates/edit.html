@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Item</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+
+    <style>
+      body {
+        background: #fff2b8;
+      }
+      .card {
+        border-radius: 12px;
+      }
+      .card-header {
+        background-color: #0d6efd; /* Same header color as index.html */
+        color: white;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+      }
+    </style>
+  </head>
+  <body class="p-4">
+    <div class="container d-flex justify-content-center">
+      <div class="card shadow" style="width: 600px">
+        <!-- Card Header -->
+        <div class="card-header text-center">
+          <h3 class="mb-0">Edit Item</h3>
+        </div>
+
+        <div class="card-body">
+          <form action="/update/{{ item._id }}" method="POST" class="w-100">
+            <label class="form-label fw-bold">Item Name</label>
+            <input
+              type="text"
+              name="name"
+              class="form-control mb-3"
+              value="{{ item.name }}"
+              placeholder="Enter item name"
+              required
+            />
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success">Update</button>
+              <a href="/" class="btn btn-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
